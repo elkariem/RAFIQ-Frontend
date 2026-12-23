@@ -1,0 +1,66 @@
+const fs = require('fs');
+let s = fs.readFileSync('src/pages/public/home-page.tsx', 'utf8');
+const reps = [
+  ["{ label: 'Expert-led learning', value: 'دورات يقدمها ممارسون محترفون.', icon: BookOpen, color: 'from-primary/20 to-teal-400/10 text-primary' },", "{ label: 'تعلم من خبراء', value: 'دورات يقدمها ممارسون محترفون بخبرة حقيقية.', icon: BookOpen, color: 'from-primary/20 to-teal-400/10 text-primary' },"],
+  ["{ label: 'Two ways to grow', value: 'دورات أونلاين ومجموعات حضورية، في منصة واحدة.', icon: PlayCircle, color: 'from-teal-500/20 to-emerald-500/10 text-teal-500' },", "{ label: 'طريقتان للتعلم', value: 'دورات أونلاين ومجموعات حضورية في منصة واحدة.', icon: PlayCircle, color: 'from-teal-500/20 to-emerald-500/10 text-teal-500' },"],
+  ["{ label: 'Momentum by design', value: 'A calm, focused experience that keeps you moving.', icon: Rocket, color: 'from-amber-500/20 to-orange-500/10 text-amber-500' },", "{ label: 'تقدم مستمر', value: 'تجربة هادئة ومركزة تساعدك على الاستمرار والتقدم.', icon: Rocket, color: 'from-amber-500/20 to-orange-500/10 text-amber-500' },"],
+  ["{ icon: GraduationCap, title: 'Learn by doing', text: 'Structured lessons, clear sections, and practical paths that turn curiosity into skill.' },", "{ icon: GraduationCap, title: 'تعلم بالممارسة', text: 'دروس منظمة وأقسام واضحة ومسارات عملية تحول الفضول إلى مهارة.' },"],
+  ["{ icon: Users, title: '??????? & batches', text: 'Join live/offline batches, learn with others, and get real human guidance.' },", "{ icon: Users, title: 'دورات ومجموعات', text: 'انضم إلى مجموعات حضورية وتعلم مع الآخرين واحصل على توجيه حقيقي.' },"],
+  ["{ icon: ShieldCheck, title: 'Trusted & secure', text: 'Role-based dashboards, secure account flows, and a platform built to feel safe.' },", "{ icon: ShieldCheck, title: 'موثوق وآمن', text: 'لوحات تحكم حسب الدور، وحسابات آمنة، ومنصة مصممة لتشعرك بالاطمئنان.' },"],
+  ["{ icon: Zap, title: 'Fast, modern experience', text: 'A smooth interface that stays out of your way so you can focus on learning.' },", "{ icon: Zap, title: 'تجربة سريعة وحديثة', text: 'واجهة سلسة لا تعيقك حتى تركز على التعلم.' },"],
+  ["const marqueeItems = ['???? ???????', '??????? ??????', '?????? ?????', 'Real Skills', '???? ??????', '????? ??????', 'Secure Payments', 'Learn Anywhere']", "const marqueeItems = ['تعلم أونلاين', 'مجموعات حضورية', 'مهارات حقيقية', 'مدربون خبراء', 'تقدم واضح', 'تجربة آمنة', 'دفع آمن', 'تعلم في أي مكان']"],
+  ["{ icon: BadgeCheck, text: 'Real backend-powered platform' },", "{ icon: BadgeCheck, text: 'منصة متصلة بواجهة خلفية حقيقية' },"],
+  ["{ icon: Globe, text: '????? ???????? ??????' },", "{ icon: Globe, text: 'تعلم أونلاين وحضوري' },"],
+  ["{ icon: Star, text: 'Built for real progress' },", "{ icon: Star, text: 'مصممة لتحقيق تقدم حقيقي' },"],
+  ['<p className="font-semibold text-foreground">???? ??? ????? ?????????</p>', '<p className="font-semibold text-foreground">انضم إلى مجتمع المتعلمين</p>'],
+  ['<p className="text-muted-foreground">???? ???? ?????? ?? ???.</p>', '<p className="text-muted-foreground">ابدأ رحلتك التعليمية الآن.</p>'],
+  ['<p className="section-kicker">????? ????</p>', '<p className="section-kicker">مختارات لك</p>'],
+  ['<p className="section-kicker">?????????</p>', '<p className="section-kicker">التصنيفات</p>'],
+  ['<p className="section-kicker justify-center">????? ????</p>', '<p className="section-kicker justify-center">لماذا رفيق</p>'],
+  ['<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">???? ?????? <span className="text-gradient">???.</span></h2>', '<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">اكتشف مسارك <span className="text-gradient">التالي.</span></h2>'],
+  ['<p className="mt-4 text-lg text-muted-foreground">???? ?????? ????? ???? ????? ??????? ????.</p>', '<p className="mt-4 text-lg text-muted-foreground">اختر تصنيفًا وابدأ التعلم في المجال الذي يناسبك.</p>'],
+  ['<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">????? ??? ???? <span className="text-gradient">??????.</span></h2>', '<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">كل ما تحتاجه <span className="text-gradient">للتعلم.</span></h2>'],
+  ['<p className="mt-4 text-lg text-muted-foreground">?? ??? ???? ????? ???? - ???? ????? ?? ??????? ?? ?? ??????? ?? ??????.</p>', '<p className="mt-4 text-lg text-muted-foreground">من أول خطوة حتى الاحتراف — تجربة مصممة لتساعدك على التعلم والتقدم بثقة.</p>'],
+  ['<p className="section-kicker">?????? ??? ??? ??????</p>', '<p className="section-kicker">ابدأ رحلتك اليوم</p>'],
+  ['                ???? ?????????? ??????', '                خطوتك القادمة تبدأ'],
+  ['                <span className="text-gradient"> ????? ??.</span>', '                <span className="text-gradient"> من هنا.</span>'],
+  ['<p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">?????? ???????? ????? ??? ?????????? ????? ?????? ?????? ??? ???? ????? ?????.</p>', '<p className="mt-5 max-w-2xl text-lg leading-8 text-muted-foreground">استكشف الدورات والمجموعات وابنِ مهاراتك بخطوات واضحة وتجربة تعلم مميزة.</p>'],
+  ['<Link to="/courses"><Button size="lg" className="rounded-full px-8">????? ???????? <ArrowRight size={16} /></Button></Link>', '<Link to="/courses"><Button size="lg" className="rounded-full px-8">استكشف الدورات <ArrowRight size={16} className="rotate-180" /></Button></Link>'],
+  ['<Link to="/register"><Button size="lg" variant="outline" className="rounded-full px-8 bg-card/50">????? ????</Button></Link>', '<Link to="/register"><Button size="lg" variant="outline" className="rounded-full px-8 bg-card/50">أنشئ حسابًا</Button></Link>'],
+  ["{ value: 'Online', label: '????? ???????', icon: Globe },", "{ value: 'أونلاين', label: 'تعلم من أي مكان', icon: Globe },"],
+  ["{ value: '?????????', label: 'Learn together', icon: Users },", "{ value: 'مجموعات', label: 'تعلم مع الآخرين', icon: Users },"],
+  ["{ value: 'Skills', label: 'Built for real work', icon: Zap },", "{ value: 'مهارات', label: 'مبنية لسوق العمل', icon: Zap },"],
+  ["{ value: 'Growth', label: 'Step by step', icon: Rocket },", "{ value: 'نمو', label: 'خطوة بخطوة', icon: Rocket },"],
+  ["{enrolled ? <Badge className=\"bg-emerald-500/90 text-white backdrop-blur\">?????</Badge> : <Badge variant=\"secondary\" className=\"bg-background/80 text-foreground backdrop-blur\">Online</Badge>}", "{enrolled ? <Badge className=\"bg-emerald-500/90 text-white backdrop-blur\">مشترك</Badge> : <Badge variant=\"secondary\" className=\"bg-background/80 text-foreground backdrop-blur\">أونلاين</Badge>}"],
+  ["<span className=\"text-xs font-medium text-muted-foreground\">{course.sections?.length ?? 0} sections</span>", "<span className=\"text-xs font-medium text-muted-foreground\">{course.sections?.length ?? 0} أقسام</span>"],
+  ["<span className=\"text-xs text-muted-foreground\">{enrolled ? 'You have access' : 'Self-paced course'}</span>", "<span className=\"text-xs text-muted-foreground\">{enrolled ? 'لديك صلاحية الوصول' : 'دورة ذاتية التعلم'}</span>"],
+  ["<Link to={`/courses/${course.id}`}><Button size=\"sm\" variant={enrolled ? 'default' : 'outline'} className=\"rounded-full group/btn\">{enrolled ? '??????' : '???'} <ArrowRight size={14} className=\"transition-transform group-hover/btn:translate-x-1\" /></Button></Link>", "<Link to={`/courses/${course.id}`}><Button size=\"sm\" variant={enrolled ? 'default' : 'outline'} className=\"rounded-full group/btn\">{enrolled ? 'متابعة' : 'عرض'} <ArrowRight size={14} className=\"transition-transform group-hover/btn:translate-x-1 rotate-180\" /></Button></Link>"],
+  ["{enrolled ? <Badge className=\"bg-emerald-500/90 text-white backdrop-blur\">?????</Badge> : <Badge variant=\"secondary\" className=\"bg-background/80 text-foreground backdrop-blur\">Batch</Badge>}", "{enrolled ? <Badge className=\"bg-emerald-500/90 text-white backdrop-blur\">مشترك</Badge> : <Badge variant=\"secondary\" className=\"bg-background/80 text-foreground backdrop-blur\">مجموعة</Badge>}"],
+  ["<span className=\"text-xs font-medium text-muted-foreground\">?????? {batch.round}</span>", "<span className=\"text-xs font-medium text-muted-foreground\">الجولة {batch.round}</span>"],
+  ["<span className=\"truncate\">{batch.locationName || '?????? TBA'}</span>", "<span className=\"truncate\">{batch.locationName || 'يُحدد لاحقًا'}</span>"],
+  ["<span>{batch.capacity}/{batch.maxCapacity} seats</span>", "<span>{batch.capacity}/{batch.maxCapacity} مقعد</span>"],
+  ["<span className=\"text-xs text-muted-foreground\">{enrolled ? 'Seat reserved' : ''}</span>", "<span className=\"text-xs text-muted-foreground\">{enrolled ? 'تم حجز مقعدك' : ''}</span>"],
+  ["<Link to={`/batches/${batch.id}`}><Button size=\"sm\" variant={enrolled ? 'default' : 'outline'} className=\"rounded-full group/btn\">{enrolled ? '??? ????????' : '???'} <ArrowRight size={14} className=\"transition-transform group-hover/btn:translate-x-1\" /></Button></Link>", "<Link to={`/batches/${batch.id}`}><Button size=\"sm\" variant={enrolled ? 'default' : 'outline'} className=\"rounded-full group/btn\">{enrolled ? 'عرض المجموعة' : 'عرض'} <ArrowRight size={14} className=\"transition-transform group-hover/btn:translate-x-1 rotate-180\" /></Button></Link>"],
+  ['<p className="text-[11px] text-muted-foreground">?????  ????  ???</p>', '<p className="text-[11px] text-muted-foreground">تعلم • تطور • انطلق</p>'],
+  ['function ???????Carousel', 'function CategoryCarousel'],
+  ['<???????Carousel categories={categories.map((c) => ({ id: c.id, name: c.name }))} reduce={!!reduce} />', '<CategoryCarousel categories={categories.map((c) => ({ id: c.id, name: c.name }))} reduce={!!reduce} />'],
+  ["?????? ?????? <ArrowRight size={14} className=\"transition duration-300 group-hover:translate-x-1.5\" />", "استكشف الدورات <ArrowRight size={14} className=\"transition duration-300 group-hover:translate-x-1.5 rotate-180\" />"],
+  ['aria-label="?????? categories">', 'aria-label="التصنيفات السابقة">'],
+  ['aria-label="?????? categories">', 'aria-label="التصنيفات التالية">'], // second occurrence handled separately
+  ['<p className="section-kicker">?? ??????</p>', '<p className="section-kicker">كن مدربًا</p>'],
+  ['<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">???? ?? ???. <span className="text-gradient">??? ?????.</span></h2>', '<h2 className="mt-4 font-display text-4xl font-bold tracking-tight sm:text-5xl">شارك خبرتك. <span className="text-gradient">وصنع أثرًا.</span></h2>'],
+  ['???? ????? ??? ????? ???????? ????? ?????? ??? ?????. ???? ??? ???? ????? ????? ????? ???????.', 'انضم إلى مدربي رفيق وشارك معرفتك مع طلاب طموحين. قدّم طلبك وابدأ رحلتك التعليمية معنا.'],
+  ['<Button size="lg" className="rounded-full px-8 group">???? ???? <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" /></Button>', '<Button size="lg" className="rounded-full px-8 group">قدّم الآن <ArrowRight size={16} className="transition-transform group-hover:translate-x-1 rotate-180" /></Button>'],
+  ['<Button size="lg" variant="outline" className="rounded-full px-8 bg-card/50">????? ??? ???????</Button>', '<Button size="lg" variant="outline" className="rounded-full px-8 bg-card/50">تعرّف على المجتمع</Button>'],
+  ['<p className="mt-5 text-sm text-muted-foreground">???? ???? ?? ???? ?????? ?? ????? ?????.</p>', '<p className="mt-5 text-sm text-muted-foreground">متاح للطلاب الذين يرغبون في الانضمام كمدربين.</p>'],
+  ['alt="???? ????? ?????? ????"', 'alt="مدرب يشارك خبرته مع الطلاب"'],
+  ['<p className="text-sm font-semibold">???? ?? ?????</p>', '<p className="text-sm font-semibold">شارك خبرتك</p>'],
+  ['<p className="text-xs text-white/80">???? ????? ??????</p>', '<p className="text-xs text-white/80">وألهم متعلمين جدد</p>'],
+];
+let changed = 0;
+for (const [a,b] of reps) {
+  if (s.includes(a)) { s = s.split(a).join(b); changed++; }
+  else { console.log('MISS:' + a.slice(0, 70)); }
+}
+fs.writeFileSync('src/pages/public/home-page.tsx', s, 'utf8');
+console.log('changed=' + changed);
