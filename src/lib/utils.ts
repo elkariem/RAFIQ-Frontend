@@ -52,6 +52,8 @@ export function formatDate(value?: string | null, lang: Language = getCurrentLan
   if (!value) return '—'
   const date = new Date(value)
   if (Number.isNaN(date.getTime())) return value
+  // Guard against .NET default DateTime.MinValue ("0001-01-01T00:00:00"), which renders as "Jan 1, 1"
+  if (date.getUTCFullYear() <= 1) return '—'
   return new Intl.DateTimeFormat(getLocaleTag(lang), { dateStyle: 'medium' }).format(date)
 }
 

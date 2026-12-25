@@ -765,6 +765,7 @@
       "selectCategory": "Select category",
       "thumbnail": "Thumbnail",
       "thumbnailRequired": "Thumbnail is required.",
+      "priceMin": "Online course price must be at least 50 EGP (greater than 49).",
       "createdToast": "Course created successfully.",
       "createBtn": "Create course",
       "creatingBtn": "Creating...",

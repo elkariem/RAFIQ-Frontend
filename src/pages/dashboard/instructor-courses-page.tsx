@@ -35,6 +35,8 @@ export function InstructorCoursesPage() {
 
   const createCourse = useMutation({
     mutationFn: async () => {
+      const priceValue = Number(price)
+      if (!Number.isFinite(priceValue) || priceValue < 50) throw new Error(t('instructor.builder.priceMin'))
       const form = new FormData()
       form.append('Title', title)
       form.append('Description', description)
@@ -87,7 +89,7 @@ export function InstructorCoursesPage() {
                   <div className="space-y-2"><Label>{t('instructor.builder.courseTitle')}</Label><Input className="h-11 rounded-xl" value={title} onChange={(e) => setTitle(e.target.value)} required /></div>
                   <div className="space-y-2"><Label>{t('common.description')}</Label><textarea className="min-h-28 w-full rounded-xl border border-input bg-card px-3.5 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/20" value={description} onChange={(e) => setDescription(e.target.value)} required /></div>
                   <div className="grid gap-4 sm:grid-cols-2">
-                    <div className="space-y-2"><Label>{t('instructor.builder.priceEgp')}</Label><Input className="h-11 rounded-xl" type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required /></div>
+                    <div className="space-y-2"><Label>{t('instructor.builder.priceEgp')}</Label><Input className="h-11 rounded-xl" type="number" min="50" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required /></div>
                     <div className="space-y-2">
                       <Label>{t('common.category')}</Label>
                       <select className="h-11 w-full rounded-xl border border-input bg-card px-3 text-sm" value={categoryId} onChange={(e) => setCategoryId(e.target.value)} required>
