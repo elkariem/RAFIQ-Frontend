@@ -15,7 +15,7 @@ import { useLanguage } from '@/app/language-provider'
 
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&.#^()_\-+=])[A-Za-z\d@$!%*?&.#^()_\-+=]{8,}$/
 const phoneRegex = /^01[0125][0-9]{8}$/
-const userNameRegex = /^[A-Za-z0-9]+$/
+const userNameRegex = /^[A-Za-z0-9 ]+$/
 
 type FormValues = {
   userName: string
@@ -75,8 +75,10 @@ export function RegisterPage() {
               {serverError && <div className="rounded-xl border border-destructive/20 bg-destructive/8 px-4 py-3 text-sm text-destructive">{serverError}</div>}
               <div className="space-y-2">
                 <Label htmlFor="userName">{t('auth.register.nameLabel')}</Label>
-                <Input id="userName" placeholder={t('auth.register.namePlaceholder')} autoComplete="name" {...register('userName')} />
-                {errors.userName && <p className="text-sm text-destructive">{errors.userName.message}</p>}
+                <Input id="userName" placeholder={t('auth.register.namePlaceholder')} autoComplete="name" {...register('userName', {
+                  onChange: (e) => { e.target.value = e.target.value.replace(/[^A-Za-z0-9 ]/g, '') },
+                })} />
+                {errors.userName ? <p className="text-sm text-destructive">{errors.userName.message}</p> : <p className="text-xs text-muted-foreground">{t('auth.register.nameHint')}</p>}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="phoneNumber">{t('auth.register.phoneLabel')}</Label>

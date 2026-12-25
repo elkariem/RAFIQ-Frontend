@@ -68,6 +68,7 @@ export function AppRouter() {
     { to: '/dashboard/instructor/profile', label: t('nav.instructor.profile'), icon: UserCircle2 },
     { to: '/dashboard/instructor/my-courses', label: t('nav.instructor.myCourses'), icon: BookOpen },
     { to: '/dashboard/instructor/my-batches', label: t('nav.instructor.myBatches'), icon: CalendarDays },
+    { to: '/dashboard/instructor/learning', label: t('nav.student.learning'), icon: GraduationCap },
     { to: '/dashboard/instructor/courses', label: t('nav.instructor.createCourse'), icon: PlusCircle },
   ], [t])
 
@@ -124,6 +125,8 @@ export function AppRouter() {
           <Route path="profile" element={<StudentProfilePage roleLabel="Instructor" />} />
           <Route path="my-courses" element={<InstructorMyCoursesPage />} />
           <Route path="my-batches" element={<InstructorMyBatchesPage />} />
+          <Route path="learning" element={<StudentLearningPage basePath="/dashboard/instructor/learning" />} />
+          <Route path="learning/:id" element={<StudentCourseLearningPage backTo="/dashboard/instructor/learning" />} />
           <Route path="courses" element={<InstructorCoursesPage />} />
           <Route path="courses/:id" element={<InstructorCourseManagePage />} />
           <Route path="*" element={<Navigate to="/dashboard/instructor" replace />} />

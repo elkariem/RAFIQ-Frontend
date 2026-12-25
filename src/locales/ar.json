@@ -514,7 +514,7 @@
       "passwordsMismatch": "كلمتا المرور غير متطابقتين",
       "nameMin": "يجب أن يتكون الاسم من حرفين على الأقل",
       "nameMax": "الاسم طويل جدًا",
-      "nameAlphanumeric": "استخدم حروفًا وأرقامًا فقط بدون مسافات أو رموز",
+      "nameAlphanumeric": "استخدم حروفًا وأرقامًا ومسافات فقط بدون رموز",
       "phoneInvalid": "أدخل رقم هاتف مصري صالح (مثل 01XXXXXXXXX)"
     },
     "tokenReadError": "نجح تسجيل الدخول لكن تعذر قراءة رمز الدخول. يرجى التواصل مع الدعم.",
@@ -542,6 +542,7 @@
       "goToLogin": "الذهاب إلى تسجيل الدخول",
       "nameLabel": "الاسم الكامل",
       "namePlaceholder": "اسمك الكامل",
+      "nameHint": "أدخل اسمك الكامل مع المسافات؛ تُحفظ المسافات كشرطات سفلية (مثال: Karim Walid ← Karim_Walid).",
       "phoneLabel": "رقم الهاتف",
       "phonePlaceholder": "01XXXXXXXXX",
       "emailLabel": "البريد الإلكتروني",
@@ -781,7 +782,7 @@
       "sectionsDesc": "اختر قسمًا لإضافة درس.",
       "addSection": "إضافة قسم",
       "noSections": "لا توجد أقسام بعد. أضف أول قسم لهذه الدورة.",
-      "lessonsClickHint": "{{count}} دروس • اضغط لإضافة درس",
+      "lessonsClickHint": "{{count}} دروس • اضغط على درس للمشاهدة أو + للإضافة",
       "addSectionModalTitle": "إضافة قسم",
       "forCourse": "للدورة: {{title}}",
       "sectionTitleLabel": "عنوان القسم",
@@ -796,7 +797,9 @@
       "videoLabel": "الفيديو",
       "videoRequired": "ملف الفيديو مطلوب.",
       "lessonAdded": "تمت إضافة الدرس.",
-      "addLesson": "إضافة درس"
+      "addLesson": "إضافة درس",
+      "videoPreviewDesc": "معاينة فيديو الدرس الذي تم رفعه.",
+      "videoUnavailable": "الفيديو غير متاح."
     },
     "myCourses": {
       "title": "دوراتي.",
@@ -896,6 +899,7 @@
       "selectInstructor": "اختر المدرب",
       "thumbnail": "الصورة المصغرة",
       "thumbnailRequired": "الصورة المصغرة مطلوبة.",
+      "priceMin": "سعر المجموعة يجب أن يكون 50 ج.م على الأقل (أكبر من 49).",
       "createBtn": "إنشاء المجموعة",
       "creatingBtn": "جارٍ الإنشاء...",
       "reviewNote": "تأكد من البيانات قبل الإرسال لتجنب التكرار.",

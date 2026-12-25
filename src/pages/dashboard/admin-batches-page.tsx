@@ -59,6 +59,8 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
   const createBatch = useMutation({
     mutationFn: async () => {
       if (!thumbnail) throw new Error(t('admin.batches.thumbnailRequired'))
+      const price = Number(form.price)
+      if (!Number.isFinite(price) || price < 50) throw new Error(t('admin.batches.priceMin'))
       return batchService.createBatch({
         CourseTitle: form.courseTitle,
         Description: form.description,
@@ -67,7 +69,7 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
         EndDate: new Date(form.endDate).toISOString(),
         'LocationSnapShot.LocationName': form.locationName,
         'LocationSnapShot.GoogleMapsURL': form.googleMapsURL || undefined,
-        Price: Number(form.price),
+        Price: price,
         BatchStatus: form.batchStatus,
         MaxCapacity: Number(form.maxCapacity),
         CourseCategoryId: Number(form.courseCategoryId),
@@ -139,7 +141,7 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
                       <div className="space-y-2"><Label>{t('admin.batches.mapsUrl')}</Label><Input className="h-11 rounded-xl" dir="ltr" value={form.googleMapsURL} onChange={set('googleMapsURL')} /></div>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-3">
-                      <div className="space-y-2"><Label>{t('admin.batches.priceEgp')}</Label><Input className="h-11 rounded-xl" type="number" min="0" step="0.01" value={form.price} onChange={set('price')} required /></div>
+                      <div className="space-y-2"><Label>{t('admin.batches.priceEgp')}</Label><Input className="h-11 rounded-xl" type="number" min="50" step="0.01" value={form.price} onChange={set('price')} required /></div>
                       <div className="space-y-2"><Label>{t('admin.batches.maxCapacity')}</Label><Input className="h-11 rounded-xl" type="number" min="1" value={form.maxCapacity} onChange={set('maxCapacity')} required /></div>
                       <div className="space-y-2">
                         <Label>{t('common.status')}</Label>

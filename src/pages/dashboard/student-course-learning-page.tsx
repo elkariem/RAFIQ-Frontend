@@ -35,7 +35,7 @@ function saveLocal(userId: string, courseId: number, state: LocalState) {
   localStorage.setItem(progressKey(userId, courseId), JSON.stringify(state))
 }
 
-export function StudentCourseLearningPage() {
+export function StudentCourseLearningPage({ backTo = '/dashboard/student/courses' }: { backTo?: string }) {
   const { id } = useParams()
   const courseId = Number(id)
   const { user } = useAuth()
@@ -281,7 +281,7 @@ export function StudentCourseLearningPage() {
   if (!course) {
     return (
       <div className="space-y-4">
-        <Link to="/dashboard/student/courses" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link to={backTo} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft size={16} className="rtl:rotate-180" />{t('student.coursePlayer.backToMyCourses')}
         </Link>
         <Card><CardContent className="p-8 text-sm text-muted-foreground">{t('student.coursePlayer.loadError')}</CardContent></Card>
@@ -297,7 +297,7 @@ export function StudentCourseLearningPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link to="/dashboard/student/courses" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
+        <Link to={backTo} className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground">
           <ArrowLeft size={16} className="rtl:rotate-180" />{t('student.coursePlayer.backToMyCourses')}
         </Link>
       </div>

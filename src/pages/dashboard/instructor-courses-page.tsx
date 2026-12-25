@@ -11,11 +11,12 @@ import { Button } from '@/components/ui/button'
 import { Spinner } from '@/components/ui/spinner'
 import { categoryService } from '@/services/category.service'
 import { adminService } from '@/services/admin.service'
+import { courseService } from '@/services/course.service'
 import { api, normalizeApiError } from '@/services/api-client'
 import { useLanguage } from '@/app/language-provider'
 import { formatPrice } from '@/lib/utils'
 import { labelCourseStatus } from '@/lib/labels'
-import type { SectionResponse } from '@/types/domain'
+import type { LessonResponse, SectionResponse } from '@/types/domain'
 import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function InstructorCoursesPage() {
@@ -163,6 +164,9 @@ export function InstructorCourseManagePage() {
   const [lessonTitle, setLessonTitle] = useState('')
   const [lessonDescription, setLessonDescription] = useState('')
   const [lessonVideo, setLessonVideo] = useState<File | null>(null)
+  const [previewLesson, setPreviewLesson] = useState<LessonResponse | null>(null)
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null)
+  const [previewLoading, setPreviewLoading] = useState(false)
 
   const dashboard = useQuery({ queryKey: ['instructor-dashboard'], queryFn: adminService.getInstructorDashboard })
   const courses = dashboard.data?.myCourses ?? []
@@ -208,6 +212,21 @@ export function InstructorCourseManagePage() {
     },
     onError: (err) => toast.error(normalizeApiError(err).message),
   })
+
+  async function openLessonPreview(lesson: LessonResponse) {
+    setPreviewLesson(lesson)
+    setPreviewUrl(null)
+    setPreviewLoading(true)
+    try {
+      const url = await courseService.getLessonVideo(lesson.id)
+      setPreviewUrl(url)
+    } catch (e) {
+      toast.error(normalizeApiError(e).message)
+      setPreviewLesson(null)
+    } finally {
+      setPreviewLoading(false)
+    }
+  }
 
   if (!Number.isFinite(courseId) || courseId <= 0) return <div className="p-6 text-muted-foreground">{t('instructor.builder.invalidCourseId')}</div>
   if (dashboard.isLoading) return <div className="flex min-h-[220px] items-center justify-center"><Spinner className="h-7 w-7" /></div>
@@ -266,14 +285,12 @@ export function InstructorCourseManagePage() {
             ) : sections.map((section) => {
               const isBonusSection = Boolean((section as any).isBonus ?? (section as any).IsBonus ?? (section as any).isBouns ?? (section as any).bonus)
               return (
-                <button
+                <div
                   key={section.id}
-                  type="button"
-                  onClick={() => setLessonSection(section)}
-                  className={`group w-full rounded-2xl border p-4 text-start transition hover:bg-accent/20 ${
+                  className={`rounded-2xl border p-4 text-start transition ${
                     isBonusSection
-                      ? 'border-2 border-amber-500/50 border-s-4 border-s-amber-500 bg-gradient-to-br from-amber-500/[0.10] via-amber-400/[0.04] to-transparent shadow-sm shadow-amber-500/10 ring-1 ring-amber-500/20 hover:border-amber-500/70 dark:border-amber-400/45 dark:border-s-amber-400 dark:from-amber-400/[0.14]'
-                      : 'border-border/70 bg-background/40 hover:border-primary/20'
+                      ? 'border-2 border-amber-500/50 border-s-4 border-s-amber-500 bg-gradient-to-br from-amber-500/[0.10] via-amber-400/[0.04] to-transparent shadow-sm shadow-amber-500/10 ring-1 ring-amber-500/20 dark:border-amber-400/45 dark:border-s-amber-400 dark:from-amber-400/[0.14]'
+                      : 'border-border/70 bg-background/40'
                   }`}
                 >
                   <div className="flex items-center justify-between gap-3">
@@ -293,20 +310,23 @@ export function InstructorCourseManagePage() {
                         {t('instructor.builder.lessonsClickHint', { count: section.lessons?.length ?? 0 })}
                       </p>
                     </div>
-                    <Plus size={16} className={`shrink-0 ${isBonusSection ? 'text-amber-600 dark:text-amber-300' : 'text-muted-foreground group-hover:text-primary'}`} />
+                    <Button type="button" variant="ghost" size="sm" className="rounded-full" onClick={() => setLessonSection(section)}>
+                      <Plus size={16} className={isBonusSection ? 'text-amber-600 dark:text-amber-300' : 'text-primary'} />
+                      <span className="sr-only">{t('instructor.builder.addLessonModalTitle')}</span>
+                    </Button>
                   </div>
                   {(section.lessons?.length ?? 0) > 0 && (
                     <div className={`mt-3 space-y-2 border-t pt-3 ${isBonusSection ? 'border-amber-500/20' : 'border-border/60'}`}>
                       {section.lessons.map((lesson) => (
-                        <div key={lesson.id} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <button key={lesson.id} type="button" onClick={() => openLessonPreview(lesson)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition hover:bg-accent/40 hover:text-foreground">
                           <PlayCircle size={14} className={`shrink-0 ${isBonusSection ? 'text-amber-600 dark:text-amber-300' : 'text-primary'}`} />
                           <span className="truncate text-foreground/80" dir="auto">{lesson.title}</span>
                           <span className="ms-auto shrink-0 text-xs">{t('common.minutes', { count: Math.round((lesson.durationInSeconds || 0) / 60) })}</span>
-                        </div>
+                        </button>
                       ))}
                     </div>
                   )}
-                </button>
+                </div>
               )
             })}
           </CardContent>
@@ -329,6 +349,25 @@ export function InstructorCourseManagePage() {
               <Button type="submit" className="rounded-full" disabled={createSection.isPending}>{createSection.isPending ? t('instructor.builder.adding') : t('instructor.builder.addSection')}</Button>
             </div>
           </form>
+        </Modal>
+      )}
+
+      {previewLesson && (
+        <Modal title={previewLesson.title} description={t('instructor.builder.videoPreviewDesc')} onClose={() => { setPreviewLesson(null); setPreviewUrl(null) }}>
+          <div className="space-y-4">
+            <div className="aspect-video overflow-hidden rounded-2xl border border-border bg-black">
+              {previewLoading ? (
+                <div className="flex h-full items-center justify-center"><Spinner className="h-7 w-7" /></div>
+              ) : previewUrl ? (
+                <video src={previewUrl} controls autoPlay className="h-full w-full" />
+              ) : (
+                <div className="flex h-full items-center justify-center text-sm text-muted-foreground">{t('instructor.builder.videoUnavailable')}</div>
+              )}
+            </div>
+            <div className="flex justify-end">
+              <Button type="button" variant="outline" className="rounded-full" onClick={() => { setPreviewLesson(null); setPreviewUrl(null) }}>{t('common.close')}</Button>
+            </div>
+          </div>
         </Modal>
       )}
 

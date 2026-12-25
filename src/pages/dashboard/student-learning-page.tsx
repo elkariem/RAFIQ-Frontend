@@ -11,7 +11,7 @@ import { labelBatchStatus, labelCourseStatus } from '@/lib/labels'
 import { formatDate } from '@/lib/utils'
 import { ResolvedImage } from '@/components/shared/resolved-image'
 
-export function StudentLearningPage() {
+export function StudentLearningPage({ basePath = '/dashboard/student/courses' }: { basePath?: string }) {
   const { t, language } = useLanguage()
   const { data, isLoading, isError, isFetching } = useQuery({
     queryKey: ['student-dashboard'],
@@ -57,7 +57,7 @@ export function StudentLearningPage() {
               ) : (
                 <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
                   {data.myCourses.map((course) => (
-                    <Link key={course.id} to={`/dashboard/student/courses/${course.id}`} className="group rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary/20 hover:shadow-soft">
+                    <Link key={course.id} to={`${basePath}/${course.id}`} className="group rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-primary/20 hover:shadow-soft">
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary/10 text-primary">
                           <BookOpen size={22} />
