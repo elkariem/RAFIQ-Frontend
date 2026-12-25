@@ -10,6 +10,7 @@ import { adminService } from '@/services/admin.service'
 import { useLanguage } from '@/app/language-provider'
 import { formatDate, formatPrice } from '@/lib/utils'
 import { labelCourseStatus, labelBatchStatus } from '@/lib/labels'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 function PageHeader({ kicker, title, description, action }: { kicker: string; title: React.ReactNode; description: string; action?: React.ReactNode }) {
   return (
@@ -60,7 +61,7 @@ export function InstructorMyCoursesPage() {
               <Card className="group h-full overflow-hidden border-border/70 bg-card/80 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="relative aspect-[16/9] overflow-hidden bg-muted">
                   {course.thumbnail ? (
-                    <img src={course.thumbnail} alt={course.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
+                    <ResolvedImage src={course.thumbnail} alt={course.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
                   ) : (
                     <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen size={30} /></div>
                   )}
@@ -121,7 +122,7 @@ export function InstructorMyBatchesPage() {
               <Card className="group h-full overflow-hidden border-border/70 bg-card/80 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10">
                 <div className="relative aspect-[16/9] overflow-hidden bg-muted">
                   {batch.thumbnail ? (
-                    <img src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
+                    <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
                   ) : (
                     <div className="flex h-full items-center justify-center text-muted-foreground"><CalendarDays size={30} /></div>
                   )}

@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn, formatDate, formatPrice } from '@/lib/utils'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 import { labelBatchStatus, labelCourseStatus } from '@/lib/labels'
 import { useLanguage } from '@/app/language-provider'
 import { categoryService } from '@/services/category.service'
@@ -390,7 +391,7 @@ function FeaturedCourseCard({ course, enrolled }: { course: OnlineCourseResponse
     <Card className="group h-full overflow-hidden border-border/70 bg-card/80 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         {course.thumbnail ? (
-          <img src={course.thumbnail} alt={course.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
+          <ResolvedImage src={course.thumbnail} alt={course.title} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen size={30} /></div>
         )}
@@ -432,7 +433,7 @@ function FeaturedBatchCard({ batch, enrolled }: { batch: BatchResponse; enrolled
     <Card className="group h-full overflow-hidden border-border/70 bg-card/80 transition duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/10">
       <div className="relative aspect-[16/10] overflow-hidden bg-muted">
         {batch.thumbnail ? (
-          <img src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
+          <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-700 group-hover:scale-[1.04]" loading="lazy" />
         ) : (
           <div className="flex h-full items-center justify-center text-muted-foreground"><Users size={30} /></div>
         )}

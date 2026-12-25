@@ -18,6 +18,7 @@ import { formatDuration, formatPrice } from '@/lib/utils'
 import { labelCourseStatus, labelPaymentMethod } from '@/lib/labels'
 import { normalizeApiError } from '@/services/api-client'
 import type { PaymentMethod } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function CourseDetailsPage() {
   const { id } = useParams()
@@ -144,7 +145,7 @@ export function CourseDetailsPage() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
           <div className="overflow-hidden rounded-3xl border border-border bg-muted">
-            {course.thumbnail ? <img src={course.thumbnail} alt={course.title} className="aspect-[16/8] w-full object-cover" /> : <div className="flex aspect-[16/8] items-center justify-center text-muted-foreground"><BookOpen size={40} /></div>}
+            {course.thumbnail ? <ResolvedImage src={course.thumbnail} alt={course.title} className="aspect-[16/8] w-full object-cover" /> : <div className="flex aspect-[16/8] items-center justify-center text-muted-foreground"><BookOpen size={40} /></div>}
           </div>
           <div className="mt-6">
             <div className="flex flex-wrap items-center gap-3">

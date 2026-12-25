@@ -16,6 +16,7 @@ import { useLanguage } from '@/app/language-provider'
 import { formatPrice } from '@/lib/utils'
 import { labelCourseStatus } from '@/lib/labels'
 import type { SectionResponse } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function InstructorCoursesPage() {
   const { t, language } = useLanguage()
@@ -230,7 +231,7 @@ export function InstructorCourseManagePage() {
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Card className="overflow-hidden border-border/70 bg-card/80">
           <div className="relative aspect-[16/7] bg-muted">
-            {course.thumbnail ? <img src={course.thumbnail} alt={course.title} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen size={36} /></div>}
+            {course.thumbnail ? <ResolvedImage src={course.thumbnail} alt={course.title} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen size={36} /></div>}
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
             <div className="absolute bottom-5 start-5 text-white">
               <p className="text-sm text-white/80">{t('instructor.builder.onlineMeta', { id: course.courseCategoryId })}</p>

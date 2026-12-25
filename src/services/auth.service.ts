@@ -4,7 +4,7 @@ import type { ConfirmEmailDTO, LoginDTO, LoginResponse, RegisterDTO, RegisterRes
 export const authService = {
   register: (data: RegisterDTO) => api.post<RegisterResponse>('/Account/register', data).then((r) => r.data),
   login: (data: LoginDTO) => api.post<LoginResponse>('/Account/login', data).then((r) => r.data),
-  confirmEmail: (data: ConfirmEmailDTO) => api.post<string>('/Account/confirm-email', data).then((r) => r.data),
+  confirmEmail: (data: ConfirmEmailDTO) => api.get<string>('/Account/confirm-email', { params: data }).then((r) => r.data),
   resendConfirmationEmail: (email: string) => api.post<string>('/Account/resend-confirmation-email', null, { params: { email } }).then((r) => r.data),
   forgotPassword: (email: string) => api.post<string>('/Account/forgot-password', null, { params: { email } }).then((r) => r.data),
   resetPassword: (data: ResetPasswordDTO) => api.post<string>('/Account/reset-password', data).then((r) => r.data),

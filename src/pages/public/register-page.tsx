@@ -15,6 +15,7 @@ import { useLanguage } from '@/app/language-provider'
 
 const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&.#^()_\-+=])[A-Za-z\d@$!%*?&.#^()_\-+=]{8,}$/
 const phoneRegex = /^01[0125][0-9]{8}$/
+const userNameRegex = /^[A-Za-z0-9]+$/
 
 type FormValues = {
   userName: string
@@ -31,7 +32,7 @@ export function RegisterPage() {
   const [success, setSuccess] = useState<string | null>(null)
 
   const schema = useMemo(() => z.object({
-    userName: z.string().min(2, t('auth.validation.nameMin')).max(80, t('auth.validation.nameMax')),
+    userName: z.string().min(2, t('auth.validation.nameMin')).max(80, t('auth.validation.nameMax')).regex(userNameRegex, t('auth.validation.nameAlphanumeric')),
     phoneNumber: z.string().regex(phoneRegex, t('auth.validation.phoneInvalid')),
     email: z.string().min(1, t('auth.validation.emailRequired')).email(t('auth.validation.emailInvalid')),
     password: z.string().regex(passwordRegex, t('auth.validation.passwordRules')),

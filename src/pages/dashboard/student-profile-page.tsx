@@ -11,6 +11,7 @@ import { profileService } from '@/services/profile.service'
 import { normalizeApiError } from '@/services/api-client'
 import { useLanguage } from '@/app/language-provider'
 import { labelRole } from '@/lib/labels'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 type FormValues = {
   headline: string
@@ -99,7 +100,7 @@ export function StudentProfilePage({ roleLabel = 'Student' }: { roleLabel?: 'Stu
             <div className="flex items-center gap-4">
               <div className="h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-muted">
                 {data.profilePicture && !imgBroken ? (
-                  <img src={data.profilePicture} alt={data.userName} className="h-full w-full object-cover" onError={() => setImgBroken(true)} />
+                  <ResolvedImage src={data.profilePicture} alt={data.userName} className="h-full w-full object-cover" onError={() => setImgBroken(true)} />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center font-display font-bold text-muted-foreground">{data.userName?.slice(0, 2).toUpperCase()}</div>
                 )}

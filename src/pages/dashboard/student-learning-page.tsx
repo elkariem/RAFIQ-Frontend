@@ -9,6 +9,7 @@ import { adminService } from '@/services/admin.service'
 import { useLanguage } from '@/app/language-provider'
 import { labelBatchStatus, labelCourseStatus } from '@/lib/labels'
 import { formatDate } from '@/lib/utils'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function StudentLearningPage() {
   const { t, language } = useLanguage()
@@ -97,7 +98,7 @@ export function StudentLearningPage() {
                     <Link key={batch.id} to={`/batches/${batch.id}`} className="group overflow-hidden rounded-2xl border border-border bg-card transition-shadow hover:shadow-soft">
                       <div className="grid sm:grid-cols-[160px_1fr]">
                         <div className="aspect-[16/10] bg-muted sm:aspect-auto">
-                          {batch.thumbnail ? <img src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover" loading="lazy" /> : null}
+                          {batch.thumbnail ? <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover" loading="lazy" /> : null}
                         </div>
                         <div className="p-4">
                           <div className="flex items-center justify-between gap-2">

@@ -111,8 +111,8 @@ export interface InitiatePaymentDTO {
 }
 
 export interface InitiatePaymentResponse {
-  paymentId: string
-  paymentAttemptId: string
+  paymentId: number
+  paymentAttemptId: number
   checkoutUrl: string
 }
 
@@ -139,7 +139,7 @@ export interface UpdateCourseReviewDTO {
 }
 
 export interface StudentProfileResponse {
-  id: string
+  id: number
   userName: string
   email: string
   phoneNumber: string

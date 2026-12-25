@@ -12,6 +12,7 @@ import { normalizeApiError } from '@/services/api-client'
 import { useLanguage } from '@/app/language-provider'
 import { formatDate } from '@/lib/utils'
 import { labelApplicationStatus, labelCourseStatus, labelBatchStatus, labelWorkPreference } from '@/lib/labels'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function InstructorOverviewPage() {
   const { t, language } = useLanguage()
@@ -160,7 +161,7 @@ export function InstructorOverviewPage() {
               {d.myCourses.map((course: any) => (
                 <div key={course.id} className="overflow-hidden rounded-2xl border border-border/70 bg-card transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                   <div className="aspect-[16/9] overflow-hidden bg-muted">
-                    {course.thumbnail ? <img src={course.thumbnail} alt={course.title} className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen /></div>}
+                    {course.thumbnail ? <ResolvedImage src={course.thumbnail} alt={course.title} className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><BookOpen /></div>}
                   </div>
                   <div className="p-4">
                     <div className="flex items-center justify-between gap-2">

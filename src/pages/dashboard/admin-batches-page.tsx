@@ -19,6 +19,7 @@ import { useLanguage } from '@/app/language-provider'
 import { formatDate, formatPrice } from '@/lib/utils'
 import { labelBatchStatus, labelDay } from '@/lib/labels'
 import type { BatchResponse, DaysOfWeek } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 const days: DaysOfWeek[] = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
 
@@ -226,7 +227,7 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
                 <motion.div key={batch.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i * 0.04, 0.35), duration: 0.35 }}>
                   <Link to={`/dashboard/admin/batches/${batch.id}`} className="group block overflow-hidden rounded-[1.5rem] border border-border/70 bg-card/80 text-start transition hover:-translate-y-1 hover:border-primary/20 hover:shadow-lg">
                     <div className="relative aspect-[16/8] overflow-hidden bg-muted">
-                      {batch.thumbnail ? <img src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Layers3 size={28} /></div>}
+                      {batch.thumbnail ? <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Layers3 size={28} /></div>}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
                       <div className="absolute start-4 top-4 flex gap-2">
                         <Badge variant={batch.batchStatus === 'Available' ? 'success' : batch.batchStatus === 'OnGoing' ? 'warning' : 'secondary'} className="backdrop-blur">{labelBatchStatus(batch.batchStatus, language)}</Badge>
@@ -306,7 +307,7 @@ export function AdminBatchManagePage() {
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <Card className="overflow-hidden border-border/70 bg-card/80">
           <div className="relative aspect-[16/7] bg-muted">
-            {batch.thumbnail ? <img src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Layers3 size={36} /></div>}
+            {batch.thumbnail ? <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Layers3 size={36} /></div>}
             <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
             <div className="absolute start-5 top-5"><Badge variant={batch.batchStatus === 'Available' ? 'success' : batch.batchStatus === 'OnGoing' ? 'warning' : 'secondary'}>{labelBatchStatus(batch.batchStatus, language)}</Badge></div>
             <div className="absolute bottom-5 start-5 text-white">

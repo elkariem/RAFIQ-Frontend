@@ -514,6 +514,8 @@
       "passwordsMismatch": "Passwords do not match",
       "nameMin": "Name must be at least 2 characters",
       "nameMax": "Name is too long",
+      "nameAlphanumeric": "Use letters and numbers only (no spaces or symbols)",
+
       "phoneInvalid": "Enter a valid Egyptian phone number (e.g. 01XXXXXXXXX)"
     },
     "tokenReadError": "Login succeeded but the access token could not be read. Please contact support.",

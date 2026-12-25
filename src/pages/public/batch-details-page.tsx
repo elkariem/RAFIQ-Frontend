@@ -16,6 +16,7 @@ import { formatDate, formatPrice, formatTime } from '@/lib/utils'
 import { normalizeApiError } from '@/services/api-client'
 import { labelBatchStatus, labelDay, labelPaymentMethod } from '@/lib/labels'
 import type { PaymentMethod } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function BatchDetailsPage() {
   const { id } = useParams()
@@ -92,7 +93,7 @@ export function BatchDetailsPage() {
       <div className="mt-6 grid gap-8 lg:grid-cols-[1.4fr_0.8fr]">
         <div>
           <div className="overflow-hidden rounded-3xl border border-border bg-muted">
-            {batch.thumbnail ? <img src={batch.thumbnail} alt={batch.courseTitle} className="aspect-[16/8] w-full object-cover" /> : <div className="flex aspect-[16/8] items-center justify-center text-muted-foreground"><Users size={40} /></div>}
+            {batch.thumbnail ? <ResolvedImage src={batch.thumbnail} alt={batch.courseTitle} className="aspect-[16/8] w-full object-cover" /> : <div className="flex aspect-[16/8] items-center justify-center text-muted-foreground"><Users size={40} /></div>}
           </div>
           <div className="mt-6">
             <div className="flex flex-wrap items-center gap-3">

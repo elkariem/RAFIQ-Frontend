@@ -4,11 +4,13 @@ import { translate } from '@/app/language-provider'
 import { clearStoredToken, getStoredToken } from '@/lib/auth'
 import type { ApiExceptionResponse, ApiValidationResponse } from '@/types/api'
 
+const isNgrok = /ngrok-free\.app|ngrok-free\.dev|ngrok\.io|ngrok\.app/i.test(API_BASE_URL)
+
 export const api = axios.create({
   baseURL: `${API_BASE_URL}${API_PREFIX}`,
   headers: {
     'Content-Type': 'application/json',
-    'ngrok-skip-browser-warning': 'true',
+    ...(isNgrok ? { 'ngrok-skip-browser-warning': 'true' } : {}),
   },
 })
 

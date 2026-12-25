@@ -13,6 +13,7 @@ import { formatPrice } from '@/lib/utils'
 import { labelCourseType } from '@/lib/labels'
 import { normalizeApiError } from '@/services/api-client'
 import type { FavCourse } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 export function StudentWishlistPage() {
   const { user } = useAuth()
@@ -58,7 +59,7 @@ export function StudentWishlistPage() {
           {data.favCourses.map((item) => (
             <Card key={`${item.courseType}-${item.courseId}`} className="overflow-hidden">
               <div className="aspect-[16/9] bg-muted">
-                {item.thumbnail ? <img src={item.thumbnail} alt={item.title} className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Heart size={24} /></div>}
+                {item.thumbnail ? <ResolvedImage src={item.thumbnail} alt={item.title} className="h-full w-full object-cover" loading="lazy" /> : <div className="flex h-full items-center justify-center text-muted-foreground"><Heart size={24} /></div>}
               </div>
               <CardContent className="p-5">
                 <div className="flex items-center justify-between gap-3">

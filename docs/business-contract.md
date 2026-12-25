@@ -32,14 +32,14 @@ A user can have multiple roles (e.g. Student + Instructor).
 - On `401`, frontend clears token and emits `rafiq:unauthorized`.
 
 ### Auth endpoints (used)
-- `POST /Account/register` (FormData) — register
+- `POST /Account/register` (JSON: `userName`, `phoneNumber`, `email`, `password`, `confirmPassword`) — register. `userName` must be alphanumeric (no spaces/symbols).
 - `POST /Account/login` — login, returns token/user info
-- `GET /Account/confirm-email?userId=&code=` — confirm email
-- `POST /Account/resend-confirmation-email` — resend confirmation
-- `POST /Account/forget-password` — forgot password
-- `POST /Account/reset-password` — reset password
+- `GET /Account/confirm-email?UserId=&Token=` — confirm email
+- `POST /Account/resend-confirmation-email?email=` — resend confirmation
+- `POST /Account/forgot-password?email=` — forgot password
+- `POST /Account/reset-password` (JSON: `userId`, `token`, `newPassword`) — reset password
 - `GET /Account/email-exists?email=`
-- `GET /Account/phoneNumber-exists?phone=`
+- `GET /Account/phoneNumber-exists?phoneNumber=`
 
 ## 3) Main Domain Models (frontend DTO mapping)
 
@@ -106,7 +106,7 @@ For ngrok testing, frontend also sends `ngrok-skip-browser-warning: true`.
 
 ### Categories / Job Roles
 - `GET /CourseCategory/categories` -> `CourseCategoryResponse[]`
-- `GET /JobRole/job-roles` -> `JobRoleResponse[]`
+- `GET /JobRole/jobRoles` -> `JobRoleResponse[]`
 
 ### Online Courses / Reviews / Orders
 - `GET /OnlineCourse/courses?pageIndex=&pageSize=&...` -> paginated `OnlineCourseResponse`
@@ -125,6 +125,14 @@ For ngrok testing, frontend also sends `ngrok-skip-browser-warning: true`.
 - `POST /OnlineCourse/lesson` (multipart FormData)
   - fields: `Title`, `Description`, `SectionId`, `Video`
 
+### Lesson Video & Progress
+- `GET /OnlineCourse/lessons/{lessonId}/video` -> video URL (Azure Blob SAS)
+- `GET /OnlineCourse/{courseId}/student-course-progress` -> course progress
+- `GET /OnlineCourse/lessons/{lessonId}/student-lesson-progress` -> lesson progress
+- `POST /OnlineCourse/lessons/student-lesson-progress` (JSON: `{ lessonId, currentTimeInSeconds }`)
+- `POST /OnlineCourse/lessons/mark-isCompleted-lesson` (JSON: `{ lessonId, isCompleted }`)
+- `GET /OnlineCourse/online-enrollments` (admin, paged) -> paginated `OnlineEnrollmentResponse`
+
 ### Batches (offline) / Schedules / Orders
 - `GET /Batch/batches?pageIndex=&pageSize=&...` -> paginated `BatchResponse`
 - `GET /Batch/{id}` -> `BatchResponse`
@@ -139,9 +147,9 @@ For ngrok testing, frontend also sends `ngrok-skip-browser-warning: true`.
 - `POST /Payment/initiate` -> `InitiatePaymentResponse` (`checkoutUrl` used for redirect)
 
 ### Wishlist (student)
-- `GET /Wishlist/wishlist/{id}` -> `Wishlist`
-- `POST /Wishlist/favourite-course` (FormData: `WishlistId`, `FavCourseId`, `CourseType`)
-- `DELETE /Wishlist/favourite-course` (FormData: `WishlistId`, `FavCourseId`, `CourseType`)
+- `GET /Wishlist/{id}` -> `Wishlist`
+- `POST /Wishlist/add-fav-course` (JSON: `wishlistId`, `favCourseId`, `courseType`)
+- `DELETE /Wishlist/remove-fav-course` (JSON: `wishlistId`, `favCourseId`, `courseType`)
 
 ### Profile
 - `GET /Profile/all-instructors` -> `InstructorResponse[]`
@@ -158,7 +166,7 @@ For ngrok testing, frontend also sends `ngrok-skip-browser-warning: true`.
 - `POST /InstructorApplication/acceptance` (admin, FormData: `Id`, `ApplicationStauts`)
 - `GET /InstructorApplication/{applicationId}/resume` (admin) -> resume blob
 - `GET /InstructorApplication/my-application` (instructor) -> `ApplicationResponse`
-- `GET /InstructorApplication/resume` (instructor) -> resume blob
+- `GET /InstructorApplication/resume/my-resume` (instructor) -> resume blob
 
 ### Admin Enrollments
 - `GET /OnlineCourse/online-enrollments` (paged/filter) -> paginated `OnlineEnrollmentResponse`

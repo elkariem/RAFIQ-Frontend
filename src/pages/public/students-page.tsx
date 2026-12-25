@@ -14,6 +14,7 @@ import { useLanguage } from '@/app/language-provider'
 import { labelRole } from '@/lib/labels'
 import { formatDate, initials } from '@/lib/utils'
 import type { StudentProfileResponse } from '@/types/domain'
+import { ResolvedImage } from '@/components/shared/resolved-image'
 
 type RoleFilter = '' | 'Student' | 'Instructor'
 
@@ -120,7 +121,7 @@ export function CommunityPage() {
                         <CardContent className="relative p-6 pt-0">
                           <div className="-mt-10 mb-4 flex h-20 w-20 items-center justify-center overflow-hidden rounded-2xl border-4 border-card bg-muted text-xl font-bold text-primary shadow-lg">
                             {profile.profilePicture ? (
-                              <img src={profile.profilePicture} alt={profile.userName} className="h-full w-full object-cover" loading="lazy" />
+                              <ResolvedImage src={profile.profilePicture} alt={profile.userName} className="h-full w-full object-cover" loading="lazy" />
                             ) : initials(profile.userName)}
                           </div>
                           <div className="flex items-start justify-between gap-3">
@@ -221,7 +222,7 @@ export function PublicProfilePage() {
           <div className="-mt-14 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end">
               <div className="h-28 w-28 overflow-hidden rounded-3xl border-4 border-card bg-muted text-3xl font-bold text-primary shadow-xl">
-                {p.profilePicture ? <img src={p.profilePicture} alt={p.userName} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center">{initials(p.userName)}</div>}
+                {p.profilePicture ? <ResolvedImage src={p.profilePicture} alt={p.userName} className="h-full w-full object-cover" /> : <div className="flex h-full w-full items-center justify-center">{initials(p.userName)}</div>}
               </div>
               <div>
                 <Badge variant="secondary" className={`mb-2 ${isInstructor ? 'bg-primary/12 text-primary' : ''}`}>
