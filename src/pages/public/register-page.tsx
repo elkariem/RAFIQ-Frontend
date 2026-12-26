@@ -1,10 +1,10 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { toast } from 'sonner'
-import { Eye, EyeOff, UserPlus } from 'lucide-react'
+import { CheckCircle2, Eye, EyeOff, Loader2, UserPlus, XCircle } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
@@ -25,11 +25,15 @@ type FormValues = {
   confirmPassword: string
 }
 
+type Availability = 'idle' | 'checking' | 'available' | 'taken' | 'error'
+
 export function RegisterPage() {
   const { t } = useLanguage()
   const [showPassword, setShowPassword] = useState(false)
   const [serverError, setServerError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+  const [emailStatus, setEmailStatus] = useState<Availability>('idle')
+  const [phoneStatus, setPhoneStatus] = useState<Availability>('idle')
 
   const schema = useMemo(() => z.object({
     userName: z.string().min(2, t('auth.validation.nameMin')).max(80, t('auth.validation.nameMax')).regex(userNameRegex, t('auth.validation.nameAlphanumeric')),
@@ -39,13 +43,51 @@ export function RegisterPage() {
     confirmPassword: z.string().min(1, t('auth.validation.confirmPasswordRequired')),
   }).refine((v) => v.password === v.confirmPassword, { message: t('auth.validation.passwordsMismatch'), path: ['confirmPassword'] }), [t])
 
-  const { register, handleSubmit, formState: { errors, isSubmitting } } = useForm<FormValues>({
+  const { register, handleSubmit, watch, formState: { errors, isSubmitting } } = useForm<FormValues>({
     resolver: zodResolver(schema),
+    mode: 'onChange',
     defaultValues: { userName: '', phoneNumber: '', email: '', password: '', confirmPassword: '' },
   })
 
+  const emailValue = watch('email')
+  const phoneValue = watch('phoneNumber')
+
+  useEffect(() => {
+    const email = (emailValue || '').trim()
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setEmailStatus('idle'); return }
+    let cancelled = false
+    setEmailStatus('checking')
+    const timer = setTimeout(async () => {
+      try {
+        const exists = await authService.emailExists(email)
+        if (!cancelled) setEmailStatus(exists ? 'taken' : 'available')
+      } catch {
+        if (!cancelled) setEmailStatus('error')
+      }
+    }, 450)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [emailValue])
+
+  useEffect(() => {
+    const phone = (phoneValue || '').trim()
+    if (!phoneRegex.test(phone)) { setPhoneStatus('idle'); return }
+    let cancelled = false
+    setPhoneStatus('checking')
+    const timer = setTimeout(async () => {
+      try {
+        const exists = await authService.phoneNumberExists(phone)
+        if (!cancelled) setPhoneStatus(exists ? 'taken' : 'available')
+      } catch {
+        if (!cancelled) setPhoneStatus('error')
+      }
+    }, 450)
+    return () => { cancelled = true; clearTimeout(timer) }
+  }, [phoneValue])
+
   const onSubmit = async (values: FormValues) => {
     setServerError(null)
+    if (emailStatus === 'taken') { setServerError(t('auth.register.emailTaken')); return }
+    if (phoneStatus === 'taken') { setServerError(t('auth.register.phoneTaken')); return }
     try {
       const res = await authService.register(values)
       setSuccess(t('auth.register.successMessage', { email: res.email }))
@@ -54,6 +96,13 @@ export function RegisterPage() {
       const normalized = normalizeApiError(error)
       setServerError(normalized.errors?.length ? normalized.errors.join(' ') : normalized.message)
     }
+  }
+
+  const AvailabilityHint = ({ status, available, taken }: { status: Availability; available: string; taken: string }) => {
+    if (status === 'checking') return <p className="flex items-center gap-1.5 text-xs text-muted-foreground"><Loader2 size={13} className="animate-spin" />{t('auth.register.checking')}</p>
+    if (status === 'available') return <p className="flex items-center gap-1.5 text-xs text-emerald-600 dark:text-emerald-400"><CheckCircle2 size={13} />{available}</p>
+    if (status === 'taken') return <p className="flex items-center gap-1.5 text-xs text-destructive"><XCircle size={13} />{taken}</p>
+    return null
   }
 
   return (
@@ -83,12 +132,16 @@ export function RegisterPage() {
               <div className="space-y-2">
                 <Label htmlFor="phoneNumber">{t('auth.register.phoneLabel')}</Label>
                 <Input id="phoneNumber" dir="ltr" placeholder={t('auth.register.phonePlaceholder')} autoComplete="tel" {...register('phoneNumber')} />
-                {errors.phoneNumber && <p className="text-sm text-destructive">{errors.phoneNumber.message}</p>}
+                {errors.phoneNumber
+                  ? <p className="text-sm text-destructive">{errors.phoneNumber.message}</p>
+                  : <AvailabilityHint status={phoneStatus} available={t('auth.register.phoneAvailable')} taken={t('auth.register.phoneTaken')} />}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="email">{t('auth.register.emailLabel')}</Label>
                 <Input id="email" type="email" dir="ltr" placeholder={t('auth.register.emailPlaceholder')} autoComplete="email" {...register('email')} />
-                {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
+                {errors.email
+                  ? <p className="text-sm text-destructive">{errors.email.message}</p>
+                  : <AvailabilityHint status={emailStatus} available={t('auth.register.emailAvailable')} taken={t('auth.register.emailTaken')} />}
               </div>
               <div className="space-y-2">
                 <Label htmlFor="password">{t('auth.register.passwordLabel')}</Label>
