@@ -14,7 +14,7 @@ import { adminService } from '@/services/admin.service'
 import { courseService } from '@/services/course.service'
 import { api, normalizeApiError } from '@/services/api-client'
 import { useLanguage } from '@/app/language-provider'
-import { formatPrice } from '@/lib/utils'
+import { formatDuration, formatPrice } from '@/lib/utils'
 import { labelCourseStatus } from '@/lib/labels'
 import type { LessonResponse, SectionResponse } from '@/types/domain'
 import { ResolvedImage } from '@/components/shared/resolved-image'
@@ -323,7 +323,7 @@ export function InstructorCourseManagePage() {
                         <button key={lesson.id} type="button" onClick={() => openLessonPreview(lesson)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm text-muted-foreground transition hover:bg-accent/40 hover:text-foreground">
                           <PlayCircle size={14} className={`shrink-0 ${isBonusSection ? 'text-amber-600 dark:text-amber-300' : 'text-primary'}`} />
                           <span className="truncate text-foreground/80" dir="auto">{lesson.title}</span>
-                          <span className="ms-auto shrink-0 text-xs">{t('common.minutes', { count: Math.round((lesson.durationInSeconds || 0) / 60) })}</span>
+                          <span className="ms-auto shrink-0 text-xs">{lesson.durationInSeconds > 0 ? formatDuration(lesson.durationInSeconds, language) : '—'}</span>
                         </button>
                       ))}
                     </div>

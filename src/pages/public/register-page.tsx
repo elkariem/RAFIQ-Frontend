@@ -93,8 +93,8 @@ export function RegisterPage() {
               <div className="space-y-2">
                 <Label htmlFor="password">{t('auth.register.passwordLabel')}</Label>
                 <div className="relative">
-                  <Input id="password" type={showPassword ? 'text' : 'password'} dir="ltr" className="pe-10" placeholder={t('auth.register.passwordPlaceholder')} autoComplete="new-password" {...register('password')} />
-                  <button type="button" className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
+                  <Input id="password" type={showPassword ? 'text' : 'password'} dir="ltr" className="pr-10 text-left" placeholder={t('auth.register.passwordPlaceholder')} autoComplete="new-password" {...register('password')} />
+                  <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
                     {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                   </button>
                 </div>
@@ -102,7 +102,7 @@ export function RegisterPage() {
               </div>
               <div className="space-y-2">
                 <Label htmlFor="confirmPassword">{t('auth.register.confirmLabel')}</Label>
-                <Input id="confirmPassword" type={showPassword ? 'text' : 'password'} dir="ltr" placeholder={t('auth.register.confirmPlaceholder')} autoComplete="new-password" {...register('confirmPassword')} />
+                <Input id="confirmPassword" type={showPassword ? 'text' : 'password'} dir="ltr" className="text-left" placeholder={t('auth.register.confirmPlaceholder')} autoComplete="new-password" {...register('confirmPassword')} />
                 {errors.confirmPassword && <p className="text-sm text-destructive">{errors.confirmPassword.message}</p>}
               </div>
               <Button type="submit" className="w-full" disabled={isSubmitting}>{isSubmitting ? t('auth.register.submitting') : t('auth.register.submit')}</Button>

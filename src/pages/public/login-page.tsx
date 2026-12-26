@@ -82,8 +82,8 @@ export function LoginPage() {
                 <Link to="/forgot-password" className="text-sm text-primary hover:underline">{t('auth.login.forgotLink')}</Link>
               </div>
               <div className="relative">
-                <Input id="password" type={showPassword ? 'text' : 'password'} dir="ltr" className="pe-10" placeholder={t('auth.login.passwordPlaceholder')} autoComplete="current-password" {...register('password')} />
-                <button type="button" className="absolute end-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
+                <Input id="password" type={showPassword ? 'text' : 'password'} dir="ltr" className="pr-10 text-left" placeholder={t('auth.login.passwordPlaceholder')} autoComplete="current-password" {...register('password')} />
+                <button type="button" className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground" onClick={() => setShowPassword((v) => !v)} aria-label={showPassword ? t('auth.hidePassword') : t('auth.showPassword')}>
                   {showPassword ? <EyeOff size={16} /> : <Eye size={16} />}
                 </button>
               </div>

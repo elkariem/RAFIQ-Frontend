@@ -65,8 +65,8 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
         CourseTitle: form.courseTitle,
         Description: form.description,
         Round: Number(form.round),
-        StartDate: new Date(form.startDate).toISOString(),
-        EndDate: new Date(form.endDate).toISOString(),
+        StartDate: form.startDate,
+        EndDate: form.endDate,
         'LocationSnapShot.LocationName': form.locationName,
         'LocationSnapShot.GoogleMapsURL': form.googleMapsURL || undefined,
         Price: price,
@@ -133,8 +133,8 @@ export function AdminBatchesPage({ mode }: { mode: 'list' | 'create' }) {
                     </div>
                     <div className="space-y-2"><Label>{t('common.description')}</Label><textarea className="min-h-28 w-full rounded-xl border border-input bg-card px-3.5 py-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring/20" value={form.description} onChange={set('description')} required /></div>
                     <div className="grid gap-4 sm:grid-cols-2">
-                      <FieldCard label={t('admin.batches.startDate')} icon={Calendar}><Input className="h-11 rounded-xl" type="datetime-local" dir="ltr" value={form.startDate} onChange={set('startDate')} required /></FieldCard>
-                      <FieldCard label={t('admin.batches.endDate')} icon={Calendar}><Input className="h-11 rounded-xl" type="datetime-local" dir="ltr" value={form.endDate} onChange={set('endDate')} required /></FieldCard>
+                      <FieldCard label={t('admin.batches.startDate')} icon={Calendar}><Input className="h-11 rounded-xl" type="date" dir="ltr" value={form.startDate} onChange={set('startDate')} required /></FieldCard>
+                      <FieldCard label={t('admin.batches.endDate')} icon={Calendar}><Input className="h-11 rounded-xl" type="date" dir="ltr" value={form.endDate} onChange={set('endDate')} required /></FieldCard>
                     </div>
                     <div className="grid gap-4 sm:grid-cols-2">
                       <div className="space-y-2"><Label>{t('admin.batches.locationName')}</Label><Input className="h-11 rounded-xl" value={form.locationName} onChange={set('locationName')} required /></div>
